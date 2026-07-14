@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --bg: 250 250 252;
+  --fg: 15 17 25;
+  --muted: 242 244 248;
+  --muted-fg: 100 106 120;
+  --border: 226 228 235;
+  --card: 255 255 255;
+  --primary: 79 70 229;
+  --primary-fg: 255 255 255;
+  --success: 22 163 74;
+  --warning: 234 179 8;
+  --danger: 220 38 38;
+  --ring: 79 70 229;
+}
+
+.dark {
+  --bg: 10 12 18;
+  --fg: 240 242 248;
+  --muted: 24 27 35;
+  --muted-fg: 148 154 168;
+  --border: 36 40 51;
+  --card: 17 20 28;
+  --primary: 129 140 248;
+  --primary-fg: 15 17 25;
+}
+
+@theme inline {
+  --color-background: rgb(var(--bg));
+  --color-foreground: rgb(var(--fg));
+  --color-muted: rgb(var(--muted));
+  --color-muted-foreground: rgb(var(--muted-fg));
+  --color-border: rgb(var(--border));
+  --color-card: rgb(var(--card));
+  --color-primary: rgb(var(--primary));
+  --color-primary-foreground: rgb(var(--primary-fg));
+  --color-success: rgb(var(--success));
+  --color-warning: rgb(var(--warning));
+  --color-danger: rgb(var(--danger));
+  --radius: 0.75rem;
+}
+
+* { border-color: rgb(var(--border)); }
+html, body { height: 100%; }
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgb(var(--primary) / 0.25); }
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted-fg) / 0.5); }
+
+.glass {
+  background: rgb(var(--card) / 0.7);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+.card {
+  background: rgb(var(--card));
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--radius);
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+.pulse-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, rgb(var(--muted)) 0%, rgb(var(--border)) 50%, rgb(var(--muted)) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
