@@ -37,9 +37,15 @@ export default function AdminHome() {
   return (
     <>
       <PageHeader
-        title={`${campus.name} — Studio`}
-        description="Overview of the Digital Twin. Everything here is data-driven."
-        action={<Badge variant="success">Published</Badge>}
+        eyebrow="Digital Twin Overview"
+        title={campus.name}
+        description="Live overview of the campus graph. Everything here is data-driven — nothing is hardcoded."
+        action={
+          <Badge variant="success">
+            <span className="mr-1.5 inline-flex h-1.5 w-1.5 rounded-full bg-[rgb(var(--success))] pulse-dot" />
+            Published · v1.0
+          </Badge>
+        }
       />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
@@ -47,9 +53,11 @@ export default function AdminHome() {
           const Icon = s.icon;
           return (
             <Link key={s.label} href={s.href}>
-              <Card className="transition-all hover:-translate-y-0.5 hover:shadow-md">
-                <Icon className="mb-3 h-4 w-4 text-[rgb(var(--muted-fg))]" />
-                <div className="text-2xl font-semibold">{s.value}</div>
+              <Card hover className="group p-5">
+                <div className="mb-3 inline-flex rounded-lg bg-[rgb(var(--primary)/0.08)] p-2 text-[rgb(var(--primary))] transition-colors group-hover:bg-[rgb(var(--primary)/0.15)]">
+                  <Icon className="h-4 w-4" />
+                </div>
+                <div className="text-2xl font-semibold tracking-tight">{s.value}</div>
                 <div className="mt-0.5 text-xs text-[rgb(var(--muted-fg))]">
                   {s.label}
                 </div>

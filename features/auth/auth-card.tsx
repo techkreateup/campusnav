@@ -14,20 +14,26 @@ export function AuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
   const { toast } = useToast();
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-6">
+    <div className="mesh-bg relative flex min-h-screen items-center justify-center p-6">
+      <div aria-hidden className="grid-pattern pointer-events-none absolute inset-0 opacity-40" />
       <motion.div
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25 }}
-        className="card w-full max-w-md p-8"
+        transition={{ duration: 0.35 }}
+        className="card gradient-border relative w-full max-w-md p-8 shadow-[var(--shadow-lg)]"
       >
-        <Link href="/" className="mb-6 flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[rgb(var(--primary))] text-[rgb(var(--primary-fg))]">
-            <Compass className="h-4 w-4" />
+        <Link href="/" className="mb-6 flex items-center gap-2.5">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl gradient-primary text-white shadow-[var(--shadow-sm)]">
+            <Compass className="h-4.5 w-4.5" />
           </div>
-          <span className="font-semibold">CampusNav</span>
+          <div className="flex flex-col leading-none">
+            <span className="text-[15px] font-semibold tracking-tight">CampusNav</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[rgb(var(--muted-fg))]">
+              Digital Twin
+            </span>
+          </div>
         </Link>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="h-display text-2xl font-semibold">
           {isSignIn ? "Welcome back" : "Create your account"}
         </h1>
         <p className="mt-1 text-sm text-[rgb(var(--muted-fg))]">
@@ -62,7 +68,7 @@ export function AuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
           <Field label="Password">
             <Input type="password" placeholder="••••••••" required />
           </Field>
-          <Button type="submit" loading={loading} className="w-full">
+          <Button type="submit" loading={loading} variant="gradient" className="w-full">
             <Mail className="h-4 w-4" />
             {isSignIn ? "Sign in" : "Create account"}
           </Button>

@@ -69,10 +69,20 @@ export function LiveRoutePanel({ destinationId, accessible, onArrive, onPosition
           Live navigation
         </span>
         {pos && (
-          <span className="ml-auto text-xs text-[rgb(var(--muted-fg))]">
+          <span className="ml-auto text-xs font-semibold tabular-nums text-[rgb(var(--muted-fg))]">
             {Math.round(pos.progress * 100)}%
           </span>
         )}
+      </div>
+
+      {/* Live progress bar */}
+      <div className="h-1 w-full bg-[rgb(var(--muted))]">
+        <motion.div
+          className="h-full gradient-primary"
+          initial={{ width: 0 }}
+          animate={{ width: `${Math.round((pos?.progress ?? 0) * 100)}%` }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+        />
       </div>
 
       <div className="p-4">

@@ -6,9 +6,16 @@ export const metadata = { title: "Navigate · CampusNav" };
 
 export default function NavigatePage() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex h-screen flex-col overflow-hidden">
       <Navbar />
-      <Suspense fallback={<div className="flex-1 p-6 text-sm text-[rgb(var(--muted-fg))]">Loading map…</div>}>
+      <Suspense
+        fallback={
+          <div className="flex flex-1 items-center justify-center gap-3 p-6 text-sm text-[rgb(var(--muted-fg))]">
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            Loading map…
+          </div>
+        }
+      >
         <NavigateShell />
       </Suspense>
     </div>
